@@ -65,8 +65,9 @@ export function createAnalyzer({ rules, defaultProfile, calculateMetrics, calcul
       if (/humanizer-ignore/u.test(line) && (/^\s*(?:[-+*]\s|\d+[.)]\s|>|\|)/u.test(line) || /\|/u.test(line))) ignoreWarnings.push(`Line ${index + 1}: ambiguous Markdown ignore directive; no finding was suppressed.`);
       if (/humanizer-ignore-file/u.test(line) && index >= 10) ignoreWarnings.push(`Line ${index + 1}: file ignore is only supported in the first 10 physical lines.`);
       if (/humanizer-ign[a-z-]*/iu.test(line) && !/humanizer-ignore(?:-file)?\b/u.test(line)) ignoreWarnings.push(`Line ${index + 1}: unrecognized ignore directive; no finding was suppressed.`);
-      const scoped = /humanizer-ignore[\t ]+([^\r\n]*?)(?:-->|\*\/|$)/u.exec(line);
-      if (scoped && scoped[1].trim() && !/^[A-Z][A-Z0-9_]*(?:\s*,\s*[A-Z][A-Z0-9_]*)*\s*$/u.test(scoped[1].trim())) ignoreWarnings.push(`Line ${index + 1}: invalid rule scope; no finding was suppressed.`);
+      const scopedMatch = /humanizer-ignore[\t ]+/u.exec(line);
+      const scopedText = scopedMatch ? line.slice(scopedMatch.index + scopedMatch[0].length).split(/-->|\*\//u)[0].trim() : '';
+      if (scopedText && !/^[A-Z][A-Z0-9_]*(?:\s*,\s*[A-Z][A-Z0-9_]*)*\s*$/u.test(scopedText)) ignoreWarnings.push(`Line ${index + 1}: invalid rule scope; no finding was suppressed.`);
     }
     const active = [];
     const maskedWithIgnores = applyIgnoreDirectives(input, options, active);
@@ -75,7 +76,7 @@ export function createAnalyzer({ rules, defaultProfile, calculateMetrics, calcul
     }
     const masked = options.noIgnore ? stripIgnoreMarkers(source, active) : maskedWithIgnores.split(/(?<=\n)/u).map((line, index) => {
       if (!active[index] || !(/^\s*(?:[-+*]\s|\d+[.)]\s|>|\|)/u.test(line) || /\|/u.test(line))) return line;
-      return line.replace(/<!--\s*humanizer-ignore(?:-file)?(?:\s+[A-Z0-9_, ]+)?\s*-->/u, (match) => match.replace(/[^\r\n]/g, ' '));
+      return line.replace(/<!--[\t ]*humanizer-ignore(?:-file)?(?:[\t ]+[A-Z0-9_,]+)*[\t ]*-->/u, (match) => match.replace(/[^\r\n]/g, ' '));
     }).join('');
     const { text: original, scopes } = scopedIgnoreDirectives(source, masked, options, active);
     const sourceLines = source.split(/(?<=\n)/u);

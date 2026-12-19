@@ -2,7 +2,7 @@
 
 The output schema is stable at `schemaVersion: 1`; new fields are additive and existing fields keep their meaning. Experimental behavior is not covered by this promise: rhythm statistics are skipped below eight sentences, and experimental rhythm diagnostics (uncalibrated thresholds) may change between releases.
 
-## [Unreleased]
+## [1.7.0] - 2026-12-19
 
 ### Added
 
@@ -30,6 +30,7 @@ The output schema is stable at `schemaVersion: 1`; new fields are additive and e
 ### Fixed
 
 - Skip build-dependent demo and consistency tests with `build demo dulu lewat npm run build:pages` when `.pages-dist` is absent, and add a preflight regression that runs both suites in a copy without the artifact. A direct run on a fresh clone previously died with ENOENT and looked like an analyzer defect.
+- Harden the ignore-directive regexes against polynomial backtracking and strip HTML tags to a fixed point before checking accessible names, closing the four open CodeQL code-scanning alerts.
 
 ## [1.6.0] - 2026-11-07
 

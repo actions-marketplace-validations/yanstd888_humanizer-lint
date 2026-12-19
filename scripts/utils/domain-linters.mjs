@@ -60,8 +60,10 @@ export function lintUiAndAccessibility(text, sourcePath = '') {
 
   for (const match of source.matchAll(/<(button|a)\b([^>]*)>([\s\S]*?)<\/\1>/giu)) {
     const [, tag, attributes, body] = match;
-    const visibleText = body.replace(/<[^>]+>/gu, '').trim();
-    if (!visibleText && !/\b(?:aria-label|aria-labelledby|title)\s*=/iu.test(attributes)) {
+    let visibleText = body;
+    let previousText;
+    do { previousText = visibleText; visibleText = previousText.replace(/<[^>]+>/gu, ''); } while (visibleText !== previousText);
+    if (!visibleText.trim() && !/\b(?:aria-label|aria-labelledby|title)\s*=/iu.test(attributes)) {
       findings.push(finding('MISSING_ACCESSIBLE_NAME', match[0], `Add visible text or an accessible name to this ${tag}.`, match.index));
     }
   }
