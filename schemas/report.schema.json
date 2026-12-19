@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://humanizer.aiclub.ai.id/schemas/report.schema.json",
+  "$id": "https://humanizer-lint.yanstd.dev/schemas/report.schema.json",
   "title": "humanizer-lint report",
   "type": "object",
   "required": ["schemaVersion", "status", "score", "language", "rulePack", "targets", "metrics", "violations", "suppressed", "allowlistApplied", "ignoreWarnings", "deliveryGate"],

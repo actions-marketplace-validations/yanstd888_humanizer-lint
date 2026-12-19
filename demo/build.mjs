@@ -7,7 +7,7 @@ import { SEO_FAQ } from './seo-copy.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.join(root, 'demo');
 const output = path.join(root, '.pages-dist');
-const siteUrl = 'https://humanizer.aiclub.ai.id/';
+const siteUrl = 'https://humanizer-lint.yanstd.dev/';
 
 const copy = async (from, to = from) => {
   const destination = path.join(output, to);
@@ -15,25 +15,25 @@ const copy = async (from, to = from) => {
   await cp(path.join(root, from), destination, { recursive: true });
 };
 
-function jsonLd(version, language = 'en') {
+function jsonLd(version, language = 'en', canonicalPath = '') {
   return JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebSite',
-        '@id': 'https://humanizer.aiclub.ai.id/#website',
+        '@id': 'https://humanizer-lint.yanstd.dev/#website',
         name: 'Humanizer-Lint',
         alternateName: ['humanizer-lint', 'AICLUB Humanizer Lint'],
         url: siteUrl,
         inLanguage: ['en', 'id', 'es', 'ms', 'fr', 'de', 'pt', 'zh'],
-        publisher: { '@id': 'https://humanizer.aiclub.ai.id/#organization' },
+        publisher: { '@id': 'https://humanizer-lint.yanstd.dev/#organization' },
       },
       {
         '@type': 'Organization',
-        '@id': 'https://humanizer.aiclub.ai.id/#organization',
+        '@id': 'https://humanizer-lint.yanstd.dev/#organization',
         name: 'AICLUB.ai.id',
         url: 'https://aiclub.ai.id/',
-        logo: { '@type': 'ImageObject', url: 'https://humanizer.aiclub.ai.id/favicon.svg' },
+        logo: { '@type': 'ImageObject', url: 'https://humanizer-lint.yanstd.dev/favicon.svg' },
         sameAs: [
           'https://github.com/yanstd888/humanizer-lint',
           'https://www.skills.sh/yanstd888/humanizer-lint/humanizer-lint',
@@ -42,6 +42,7 @@ function jsonLd(version, language = 'en') {
       },
       {
         '@type': ['SoftwareApplication', 'SoftwareSourceCode'],
+        '@id': `${siteUrl}#software`,
         license: 'https://spdx.org/licenses/MIT.html',
         name: 'humanizer-lint',
         description: language === 'en' || language === 'id' ? I18N[language].canonicalPosition : I18N[language].description,
@@ -59,11 +60,34 @@ function jsonLd(version, language = 'en') {
           'Eight multilingual anti-slop rule packs',
           'Experimental Intl.Segmenter rhythm diagnostics for other languages',
         ],
-        author: { '@type': 'Person', name: 'Muhammad Dian (yanstd888)', url: 'https://github.com/yanstd888' },
+        author: { '@id': 'https://yanstd.dev/#person' },
+        creator: { '@id': 'https://yanstd.dev/#person' },
+        downloadUrl: 'https://www.npmjs.com/package/humanizer-lint',
+        isAccessibleForFree: true,
+        screenshot: `${siteUrl}og-image.png`,
         codeRepository: 'https://github.com/yanstd888/humanizer-lint',
         keywords: ['ai humanizer', 'prose linter', 'anti-slop linter', 'sentence burstiness checker', 'markdown prose linter', 'humanizer bahasa indonesia', 'humanizador de texto IA', 'humaniseur de texte IA', 'KI-Floskeln entfernen', '消除AI写作腔'],
         installUrl: 'https://www.skills.sh/yanstd888/humanizer-lint/humanizer-lint',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      },
+      {
+        '@type': 'Person',
+        '@id': 'https://yanstd.dev/#person',
+        name: 'YANSTD',
+        alternateName: ['Muhammad Dian', 'yanstd888'],
+        url: 'https://yanstd.dev/',
+        sameAs: ['https://github.com/yanstd888', 'https://x.com/yanstd88', 'https://www.threads.com/@yanstd888', 'https://www.instagram.com/yanstd888', 'https://www.tiktok.com/@yanstd888'],
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${siteUrl}${canonicalPath}#webpage`,
+        url: `${siteUrl}${canonicalPath}`,
+        name: I18N[language].pageTitle,
+        description: I18N[language].description,
+        inLanguage: language,
+        isPartOf: { '@id': 'https://humanizer-lint.yanstd.dev/#website' },
+        about: { '@id': `${siteUrl}#software` },
+        primaryImageOfPage: { '@type': 'ImageObject', url: `${siteUrl}og-image.png`, width: 2400, height: 1260 },
       },
       {
         '@type': 'FAQPage',
@@ -83,12 +107,12 @@ function renderTemplate(template, values) {
 function renderIndex(template, version, language = 'en', canonicalPath = '') {
   const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   const values = I18N[language];
-  let html = renderTemplate(template, { ...Object.fromEntries(Object.entries(values).map(([key, value]) => [key, escapeHtml(value)])), jsonLd: jsonLd(version, language) });
+  let html = renderTemplate(template, { ...Object.fromEntries(Object.entries(values).map(([key, value]) => [key, escapeHtml(value)])), jsonLd: jsonLd(version, language, canonicalPath) });
   html = html.replace('<html lang="en">', `<html lang="${language}">`);
   html = html.replace(/(<([a-z][a-z0-9]*)\b[^>]*\bdata-i18n="([A-Za-z0-9]+)"[^>]*>)([^<]*)(<\/\2>)/gi,
     (match, open, tag, key, text, close) => typeof values[key] === 'string' ? `${open}${escapeHtml(values[key])}${close}` : match);
-  html = html.replace('rel="canonical" href="https://humanizer.aiclub.ai.id/"', `rel="canonical" href="${siteUrl}${canonicalPath}"`);
-  html = html.replace('property="og:url" content="https://humanizer.aiclub.ai.id/"', `property="og:url" content="${siteUrl}${canonicalPath}"`);
+  html = html.replace('rel="canonical" href="https://humanizer-lint.yanstd.dev/"', `rel="canonical" href="${siteUrl}${canonicalPath}"`);
+  html = html.replace('property="og:url" content="https://humanizer-lint.yanstd.dev/"', `property="og:url" content="${siteUrl}${canonicalPath}"`);
   return html;
 }
 
@@ -102,10 +126,13 @@ await Promise.all([
   copy('benchmark/fixtures.mjs', 'benchmark/fixtures.mjs'),
   copy('demo/styles.css', 'styles.css'),
   copy('demo/public/404.html', '404.html'),
-  copy('demo/public/_headers', '_headers'),
   copy('demo/public/fonts', 'fonts'),
   copy('demo/public/favicon.ico', 'favicon.ico'),
   copy('demo/public/favicon.svg', 'favicon.svg'),
+  copy('demo/public/favicon-192.png', 'favicon-192.png'),
+  copy('demo/public/favicon-512.png', 'favicon-512.png'),
+  copy('demo/public/apple-touch-icon.png', 'apple-touch-icon.png'),
+  copy('demo/public/site.webmanifest', 'site.webmanifest'),
   copy('demo/public/og-image.svg', 'og-image.svg'),
   copy('demo/public/og-image.png', 'og-image.png'),
   copy('demo/public/robots.txt', 'robots.txt'),
@@ -130,6 +157,7 @@ const [indexTemplate, fullReferenceTemplate, profile, packageJson, ruleEntries] 
   Promise.all(ruleCodes.map(async (code) => [code, JSON.parse(await readFile(path.join(root, 'rules', `${code}-slop.json`), 'utf8'))])),
 ]);
 const ruleCatalog = Object.fromEntries(ruleEntries);
+await writeFile(path.join(output, 'CNAME'), 'humanizer-lint.yanstd.dev\n', 'utf8');
 await Promise.all([
   writeFile(path.join(output, 'index.html'), renderIndex(indexTemplate, packageJson.version), 'utf8'),
   writeFile(path.join(output, 'llms-full.txt'), renderTemplate(fullReferenceTemplate, {

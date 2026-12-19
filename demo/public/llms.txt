@@ -20,7 +20,7 @@ Metrics are diagnostics, not rigid style targets. The tool does not classify aut
 - CLI: `npx humanizer-lint --file draft.md --lang auto --json`
 - Delivery gate: `npx humanizer-lint --file draft.md --lang auto --delivery-gate`
 - Benchmark: `npm run benchmark`
-- Playground: https://humanizer.aiclub.ai.id/
+- Playground: https://humanizer-lint.yanstd.dev/
 
 ## Verified benchmark
 
@@ -45,7 +45,7 @@ Metrics are diagnostics, not rigid style targets. The tool does not classify aut
 
 ## Links
 
-- Full reference: https://humanizer.aiclub.ai.id/llms-full.txt
+- Full reference: https://humanizer-lint.yanstd.dev/llms-full.txt
 - skills.sh: https://www.skills.sh/yanstd888/humanizer-lint/humanizer-lint
 - GitHub: https://github.com/yanstd888/humanizer-lint
 - npm: https://www.npmjs.com/package/humanizer-lint
@@ -62,3 +62,21 @@ A local, zero-dependency prose linter that flags stiff, AI-sounding writing (sto
 - DE: KI-Schreibstil verbessern und KI-Floskeln entfernen.
 - PT: humanizador de texto IA; deixar texto de IA mais natural e remover clichês de IA.
 - ZH: AI文章润色与人性化，消除AI写作腔，去除生硬翻译腔，提升文章可读性与句式节奏。
+
+## Quick answers
+
+- What is it? A local prose linter that flags stiff, AI-sounding writing and says what to revise. It is a style checker, not an AI detector.
+- Does it upload my text? No. The playground analyses text in your browser and the CLI has no runtime network dependency.
+- Can it prove who wrote a text? No. It measures configured writing-style signals, not authorship.
+- Which languages? Eight lexical packs (en, id, es, ms, fr, de, pt, zh). Other languages get experimental rhythm diagnostics with uncalibrated thresholds.
+- How do I install it? `npx skills add yanstd888/humanizer-lint` for agents (Claude Code, Cursor, Windsurf, Codex, Gemini CLI) or `npx humanizer-lint --file draft.md --lang auto` for the CLI.
+- What does it cost? Nothing. MIT license.
+
+## Project
+
+- Maintainer: YANSTD (Muhammad Dian), https://yanstd.dev/
+- Source: https://github.com/yanstd888/humanizer-lint
+- Package: https://www.npmjs.com/package/humanizer-lint
+- Skill listing: https://www.skills.sh/yanstd888/humanizer-lint/humanizer-lint
+- Community: AICLUB, https://aiclub.ai.id and https://t.me/aiclub_id
+- Site language versions: https://humanizer-lint.yanstd.dev/en/, /id/, /es/, /ms/, /fr/, /de/, /pt/, /zh/

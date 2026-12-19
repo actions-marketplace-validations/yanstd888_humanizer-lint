@@ -149,8 +149,8 @@ test('static sample buttons and language examples remain discoverable', async ()
 
 test('self-hosted fonts ship their license notices in the built site', { skip: pagesArtifactSkip }, async () => {
   const license = await sourceFile('demo', 'public', 'fonts', 'OFL.txt');
-  for (const name of ['The Inter Project Authors', 'The Fraunces Project Authors', 'The JetBrains Mono Project Authors']) assert.ok(license.includes(name), name);
-  assert.equal((license.match(/SIL OPEN FONT LICENSE Version 1\.1/gu) ?? []).length, 3);
+  for (const name of ['The Schibsted-Grotesk Project Authors', 'The Spline Sans Mono Project Authors']) assert.ok(license.includes(name), name);
+  assert.equal((license.match(/SIL OPEN FONT LICENSE Version 1\.1/gu) ?? []).length, 2);
   assert.equal(await sourceFile('.pages-dist', 'fonts', 'OFL.txt'), license);
 });
 
@@ -214,7 +214,7 @@ test('demo chrome has complete eight-language copy and official domain metadata'
     assert.match(index, new RegExp(`hreflang="${language}"`));
   }
   assert.match(index, /<html lang="en">/);
-  assert.match(index, /https:\/\/humanizer\.aiclub\.ai\.id/);
+  assert.match(index, /https:\/\/humanizer-lint\.yanstd\.dev/);
   assert.match(app, /UI_LANGUAGE_CODES/);
   assert.doesNotMatch(app, /JSON\.parse\(json\)/, 'gate status must come directly from the report');
   assert.match(app, /report\.deliveryGate\[name\]\?\.status/);
@@ -234,48 +234,42 @@ test('demo chrome has complete eight-language copy and official domain metadata'
 test('Pages build prevents the full technical SEO, security, and accessibility audit set from regressing', { skip: pagesArtifactSkip }, async () => {
   const dist = path.join(root, '.pages-dist');
   const index = await readFile(path.join(dist, 'index.html'), 'utf8');
-  const headers = await readFile(path.join(dist, '_headers'), 'utf8');
   const robots = (await readFile(path.join(dist, 'robots.txt'), 'utf8')).replaceAll(String.fromCharCode(13), '');
   const missing = await readFile(path.join(dist, '404.html'), 'utf8');
   const favicon = await readFile(path.join(dist, 'favicon.ico'));
-  for (const asset of ['404.html', '_headers', 'favicon.ico', 'favicon.svg', 'robots.txt', 'sitemap.xml']) {
+  for (const asset of ['404.html', 'CNAME', 'favicon.ico', 'favicon.svg', 'favicon-192.png', 'favicon-512.png', 'apple-touch-icon.png', 'site.webmanifest', 'robots.txt', 'sitemap.xml']) {
     await readFile(path.join(dist, asset));
   }
   await assert.rejects(readFile(path.join(dist, '_redirects')));
+  await assert.rejects(readFile(path.join(dist, '_headers')));
 
   assert.match(missing, /<meta name="robots" content="noindex">/);
   assert.match(missing, /404: Page Not Found/);
-  assert.match(missing, /https:\/\/humanizer\.aiclub\.ai\.id\//);
+  assert.match(missing, /https:\/\/humanizer-lint\.yanstd\.dev\//);
   assert.deepEqual([...favicon.subarray(0, 6)], [0, 0, 1, 0, 1, 0]);
   assert.match(index, /<link rel="icon" href="\/favicon\.ico" sizes="any">/);
   assert.match(index, /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/);
-  assert.match(index, /<link rel="apple-touch-icon" href="\/favicon\.svg">/);
+  assert.match(index, /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png">/);
   assert.match(index, /max-image-preview:large/);
 
   const schemaMatch = index.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(schemaMatch);
   const schema = JSON.parse(schemaMatch[1]);
   const graph = new Map(schema['@graph'].flatMap((node) => [node['@type']].flat().map((type) => [type, node])));
-  assert.equal(graph.get('WebSite').publisher['@id'], 'https://humanizer.aiclub.ai.id/#organization');
+  assert.equal(graph.get('WebSite').publisher['@id'], 'https://humanizer-lint.yanstd.dev/#organization');
   assert.equal(graph.get('Organization').name, 'AICLUB.ai.id');
   assert.ok(graph.has('SoftwareApplication'));
   assert.ok(graph.has('FAQPage'));
 
-  for (const header of [
-    'Strict-Transport-Security: max-age=31536000; includeSubDomains; preload',
-    "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'",
-    'X-Frame-Options: DENY',
-    'X-Content-Type-Options: nosniff',
-    'Referrer-Policy: strict-origin-when-cross-origin',
-    'Permissions-Policy: accelerometer=()',
-    'Last-Modified: Sat, 31 Oct 2026 00:00:00 GMT',
-    'ETag: W/"humanizer-lint-1.6.0-seo-audit"',
-    'Cache-Control: public, max-age=0, must-revalidate',
-  ]) assert.match(headers, new RegExp(header.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  // GitHub Pages cannot send custom response headers, so the policy ships as a meta tag.
+  for (const directive of ["default-src 'self'", "script-src 'self' 'unsafe-inline'", "object-src 'none'", "base-uri 'self'", "form-action 'self'"]) {
+    assert.ok(index.includes(directive), directive);
+  }
+  assert.match(index, /<meta http-equiv="Content-Security-Policy"/);
   for (const crawler of ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Web', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Googlebot', 'Bingbot', 'Applebot', 'Applebot-Extended', 'Amazonbot', 'YouBot', 'DuckAssistBot', 'Bytespider', 'CCBot']) {
     assert.ok(robots.includes(`User-agent: ${crawler}\nAllow: /`), crawler);
   }
-  assert.match(robots, /^Sitemap: https:\/\/humanizer\.aiclub\.ai\.id\/sitemap\.xml$/m);
+  assert.match(robots, /^Sitemap: https:\/\/humanizer-lint\.yanstd\.dev\/sitemap\.xml$/m);
 
   for (const [, tag, attributes, body] of index.matchAll(/<(button|a)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
     assert.ok(/\baria-label=/.test(attributes) || body.replace(/<[^>]+>/g, '').trim(), `${tag} is missing an accessible name`);

@@ -33,7 +33,7 @@
     "eval": "node scripts/eval.mjs",
     "mine-patterns": "node scripts/mine-patterns.mjs"
   },
-  "homepage": "https://humanizer.aiclub.ai.id",
+  "homepage": "https://humanizer-lint.yanstd.dev",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/yanstd888/humanizer-lint.git"

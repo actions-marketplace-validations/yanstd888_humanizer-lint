@@ -22,7 +22,7 @@ A local, zero-dependency prose linter that flags stiff, AI-sounding writing (sto
 [![Snyk: Warn](https://img.shields.io/badge/Snyk-Warn-yellow?style=flat-square)](https://www.skills.sh/yanstd888/humanizer-lint/humanizer-lint/security/snyk)
 [![Socket: Pass](https://img.shields.io/badge/Socket-Pass-126a4a?style=flat-square)](https://www.skills.sh/yanstd888/humanizer-lint/humanizer-lint/security/socket)
 [![Agent Trust Hub: Pass](https://img.shields.io/badge/Agent%20Trust%20Hub-Pass-126a4a?style=flat-square)](https://www.skills.sh/yanstd888/humanizer-lint/humanizer-lint/security/agent-trust-hub)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-humanizer.aiclub.ai.id-126a4a?style=flat-square)](https://humanizer.aiclub.ai.id/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-humanizer-lint.yanstd.dev-126a4a?style=flat-square)](https://humanizer-lint.yanstd.dev/)
 [![License](https://img.shields.io/github/license/yanstd888/humanizer-lint?style=flat-square)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.3-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![GitHub Stars](https://img.shields.io/github/stars/yanstd888/humanizer-lint?style=flat-square)](https://github.com/yanstd888/humanizer-lint/stargazers)
@@ -61,18 +61,18 @@ Findings are editorial heuristics, not evidence of authorship. Some valid formal
 
 ## Try in your browser
 
-Use the [official demo](https://humanizer.aiclub.ai.id) or its [mirror](https://humanizer-lint.pages.dev). Open a deterministic sample view directly:
+Use the [official demo](https://humanizer-lint.yanstd.dev). Open a deterministic sample view directly:
 
 | Language | AI Sample (FAIL) | Human Sample (PASS) |
 |---|---|---|
-| EN | [open](https://humanizer.aiclub.ai.id/?lang=en&sample=ai-en) | [open](https://humanizer.aiclub.ai.id/?lang=en&sample=human-en) |
-| ID | [open](https://humanizer.aiclub.ai.id/?lang=id&sample=ai-id) | [open](https://humanizer.aiclub.ai.id/?lang=id&sample=human-id) |
-| ES | [open](https://humanizer.aiclub.ai.id/?lang=es&sample=ai-es) | [open](https://humanizer.aiclub.ai.id/?lang=es&sample=human-es) |
-| MS | [open](https://humanizer.aiclub.ai.id/?lang=ms&sample=ai-ms) | [open](https://humanizer.aiclub.ai.id/?lang=ms&sample=human-ms) |
-| FR | [open](https://humanizer.aiclub.ai.id/?lang=fr&sample=ai-fr) | [open](https://humanizer.aiclub.ai.id/?lang=fr&sample=human-fr) |
-| DE | [open](https://humanizer.aiclub.ai.id/?lang=de&sample=ai-de) | [open](https://humanizer.aiclub.ai.id/?lang=de&sample=human-de) |
-| PT | [open](https://humanizer.aiclub.ai.id/?lang=pt&sample=ai-pt) | [open](https://humanizer.aiclub.ai.id/?lang=pt&sample=human-pt) |
-| ZH | [open](https://humanizer.aiclub.ai.id/?lang=zh&sample=ai-zh) | [open](https://humanizer.aiclub.ai.id/?lang=zh&sample=human-zh) |
+| EN | [open](https://humanizer-lint.yanstd.dev/?lang=en&sample=ai-en) | [open](https://humanizer-lint.yanstd.dev/?lang=en&sample=human-en) |
+| ID | [open](https://humanizer-lint.yanstd.dev/?lang=id&sample=ai-id) | [open](https://humanizer-lint.yanstd.dev/?lang=id&sample=human-id) |
+| ES | [open](https://humanizer-lint.yanstd.dev/?lang=es&sample=ai-es) | [open](https://humanizer-lint.yanstd.dev/?lang=es&sample=human-es) |
+| MS | [open](https://humanizer-lint.yanstd.dev/?lang=ms&sample=ai-ms) | [open](https://humanizer-lint.yanstd.dev/?lang=ms&sample=human-ms) |
+| FR | [open](https://humanizer-lint.yanstd.dev/?lang=fr&sample=ai-fr) | [open](https://humanizer-lint.yanstd.dev/?lang=fr&sample=human-fr) |
+| DE | [open](https://humanizer-lint.yanstd.dev/?lang=de&sample=ai-de) | [open](https://humanizer-lint.yanstd.dev/?lang=de&sample=human-de) |
+| PT | [open](https://humanizer-lint.yanstd.dev/?lang=pt&sample=ai-pt) | [open](https://humanizer-lint.yanstd.dev/?lang=pt&sample=human-pt) |
+| ZH | [open](https://humanizer-lint.yanstd.dev/?lang=zh&sample=ai-zh) | [open](https://humanizer-lint.yanstd.dev/?lang=zh&sample=human-zh) |
 
 Use `?lang=en`, `?lang=id`, `?lang=es`, `?lang=ms`, `?lang=fr`, `?lang=de`, `?lang=pt`, or `?lang=zh` to set the playground chrome only for that visit; it does not overwrite a saved browser preference.
 

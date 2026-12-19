@@ -6,6 +6,7 @@ The output schema is stable at `schemaVersion: 1`; new fields are additive and e
 
 ### Added
 
+- Redesign the demo site (new type, palette, animated rhythm preview, HD icons and a 2400x1260 social image) and move it to https://humanizer-lint.yanstd.dev, published through GitHub Pages by `.github/workflows/pages.yml` instead of Cloudflare Pages. The `_headers` file is gone because GitHub Pages cannot send custom headers; the Content-Security-Policy now ships as a meta tag.
 - Add a rule-pack invariant test that rejects any pattern or editorial entry duplicated across the eight language packs. The audit found no exact duplicates; the two near-duplicates (EN/ID list pattern differing by `and`/`dan`, ES `en conclusión` vs FR `en conclusion`) are language-specific and were deliberately not unified because doing so would change findings.
 - Add a cross-process determinism regression: the same benchmark document is analyzed twice in separate CLI processes and the full JSON reports must be deep-equal, with a static guard against wall-clock or random sources in the analyzer core and utilities.
 - Add a performance guard for 12 KB and 1 MB inputs that prints every measured duration and fails only past twice the nominal 1 s / 5 s budgets.

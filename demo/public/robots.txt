@@ -55,4 +55,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://humanizer.aiclub.ai.id/sitemap.xml
+Sitemap: https://humanizer-lint.yanstd.dev/sitemap.xml

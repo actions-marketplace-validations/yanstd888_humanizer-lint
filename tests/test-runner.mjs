@@ -512,7 +512,7 @@ test('package, skill, README, static demo, and skills.sh config match the v1.6.0
   }]);
   assert.match(packageJson.description, /^A local, zero-dependency prose linter/);
   assert.match(packageJson.description, /A style checker, not an AI detector\./);
-  assert.equal(packageJson.homepage, 'https://humanizer.aiclub.ai.id');
+  assert.equal(packageJson.homepage, 'https://humanizer-lint.yanstd.dev');
   assert.deepEqual(packageJson.files, ['SKILL.md', 'README.md', 'LICENSE', 'index.mjs', 'index.d.ts', 'scripts/', '!scripts/docs-snapshot.mjs', 'rules/', 'profiles/', 'references/', 'benchmark/', 'schemas/']);
   assert.deepEqual(packageJson.keywords, ['skills-sh', 'agent-skill', 'ai-humanizer', 'humanizer', 'anti-slop', 'prose-linter', 'stylometry', 'burstiness', 'mattr', 'multilingual-nlp', 'indonesian-nlp', 'copywriting', 'markdown-linter', 'claude-code', 'cursor-skill', 'windsurf', 'codex', 'gemini-cli']);
   assert.equal(packageJson.dependencies, undefined);

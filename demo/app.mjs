@@ -278,7 +278,7 @@ function renderFindings(violations) {
     const instruction = document.createElement('span');
     instruction.textContent = `: ${violation.fixInstruction}`;
     const replacement = document.createElement('span');
-    replacement.textContent = violation.suggestedReplacement ? ` Replacement: ${violation.suggestedReplacement}.` : '';
+    replacement.textContent = violation.suggestedReplacement ? ` Replacement: ${violation.suggestedReplacement.replace(/[.。]+$/u, '')}.` : '';
     const split = document.createElement('span');
     split.textContent = violation.splitSuggestion ? ` ${violation.splitSuggestion}` : '';
     button.type = 'button';
