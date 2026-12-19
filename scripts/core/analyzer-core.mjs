@@ -66,7 +66,7 @@ export function createAnalyzer({ rules, defaultProfile, calculateMetrics, calcul
       if (/humanizer-ignore-file/u.test(line) && index >= 10) ignoreWarnings.push(`Line ${index + 1}: file ignore is only supported in the first 10 physical lines.`);
       if (/humanizer-ign[a-z-]*/iu.test(line) && !/humanizer-ignore(?:-file)?\b/u.test(line)) ignoreWarnings.push(`Line ${index + 1}: unrecognized ignore directive; no finding was suppressed.`);
       const scopedMatch = /humanizer-ignore[\t ]+/u.exec(line);
-      const scopedText = scopedMatch ? line.slice(scopedMatch.index + scopedMatch[0].length).split(/-->|\*\//u)[0].trim() : '';
+      const scopedText = scopedMatch ? line.slice(scopedMatch.index + scopedMatch[0].length).split(/--!?>|\*\//u)[0].trim() : '';
       if (scopedText && !/^[A-Z][A-Z0-9_]*(?:\s*,\s*[A-Z][A-Z0-9_]*)*\s*$/u.test(scopedText)) ignoreWarnings.push(`Line ${index + 1}: invalid rule scope; no finding was suppressed.`);
     }
     const active = [];
@@ -76,13 +76,13 @@ export function createAnalyzer({ rules, defaultProfile, calculateMetrics, calcul
     }
     const masked = options.noIgnore ? stripIgnoreMarkers(source, active) : maskedWithIgnores.split(/(?<=\n)/u).map((line, index) => {
       if (!active[index] || !(/^\s*(?:[-+*]\s|\d+[.)]\s|>|\|)/u.test(line) || /\|/u.test(line))) return line;
-      return line.replace(/<!--[\t ]*humanizer-ignore(?:-file)?(?:[\t ]+[A-Z0-9_,]+)*[\t ]*-->/u, (match) => match.replace(/[^\r\n]/g, ' '));
+      return line.replace(/<!--[\t ]*humanizer-ignore(?:-file)?(?:[\t ]+[A-Z0-9_,]+)*[\t ]*--!?>/u, (match) => match.replace(/[^\r\n]/g, ' '));
     }).join('');
     const { text: original, scopes } = scopedIgnoreDirectives(source, masked, options, active);
     const sourceLines = source.split(/(?<=\n)/u);
     const analysisLines = original.split(/(?<=\n)/u);
     for (let index = 1; index < sourceLines.length - 1; index += 1) {
-      const directive = /^\s*(?:<!--[\t ]*humanizer-ignore[\t ]+[A-Z][A-Z0-9_]*(?:[\t ]*,[\t ]*[A-Z][A-Z0-9_]*)*[\t ]*-->|\/\/[\t ]*humanizer-ignore[\t ]+[A-Z][A-Z0-9_]*(?:[\t ]*,[\t ]*[A-Z][A-Z0-9_]*)*)[\t ]*\r?\n$/u;
+      const directive = /^\s*(?:<!--[\t ]*humanizer-ignore[\t ]+[A-Z][A-Z0-9_]*(?:[\t ]*,[\t ]*[A-Z][A-Z0-9_]*)*[\t ]*--!?>|\/\/[\t ]*humanizer-ignore[\t ]+[A-Z][A-Z0-9_]*(?:[\t ]*,[\t ]*[A-Z][A-Z0-9_]*)*)[\t ]*\r?\n$/u;
       if (active[index - 1] && active[index] && active[index + 1] && sourceLines[index - 1].trim() && sourceLines[index + 1].trim() && directive.test(sourceLines[index])) analysisLines[index] = analysisLines[index].replace(/[\r\n]/gu, ' ');
     }
     const mapped = sanitizeMarkdownWithMap(analysisLines.join(''));
@@ -247,7 +247,7 @@ export function createAnalyzer({ rules, defaultProfile, calculateMetrics, calcul
     const { source, original } = prepared;
     const lines = source.split(/\r\n|\r|\n/u);
     const originalLines = original.split(/\r\n|\r|\n/u);
-    const fileLine = lines.findIndex((line, index) => /<!--\s*humanizer-ignore-file\s*-->/u.test(line) && originalLines[index]?.trim() === '');
+    const fileLine = lines.findIndex((line, index) => /<!--\s*humanizer-ignore-file\s*--!?>/u.test(line) && originalLines[index]?.trim() === '');
     const existing = new Set(result.suppressed.map((v) => `${v.type}:${v.charOffset?.start}:${v.charOffset?.end}`));
     for (const finding of strict.violations) {
       const { start, end } = finding.charOffset ?? {};

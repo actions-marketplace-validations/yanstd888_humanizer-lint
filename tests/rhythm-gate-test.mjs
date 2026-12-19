@@ -305,6 +305,9 @@ test('file ignore applies only within the first 10 physical lines', () => {
   const invalid = analyzeText('<!-- humanizer-ignore bad-rule -->\nThis is a game changer.', { language: 'en' });
   assert.ok(invalid.violations.some((v) => v.match === 'game changer'));
   assert.ok(invalid.ignoreWarnings.length);
+  const bangClose = analyzeText('<!-- humanizer-ignore SLOP_PHRASE --!>\nThis is a game changer.', { language: 'en' });
+  assert.equal(bangClose.ignoreWarnings.length, 0);
+  assert.ok(bangClose.suppressed.some((v) => v.match === 'game changer'));
 });
 
 test('ambiguous Markdown inline directives fail closed with warnings', () => {

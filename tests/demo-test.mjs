@@ -272,7 +272,9 @@ test('Pages build prevents the full technical SEO, security, and accessibility a
   assert.match(robots, /^Sitemap: https:\/\/humanizer-lint\.yanstd\.dev\/sitemap\.xml$/m);
 
   for (const [, tag, attributes, body] of index.matchAll(/<(button|a)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
-    assert.ok(/\baria-label=/.test(attributes) || body.replace(/<[^>]+>/g, '').trim(), `${tag} is missing an accessible name`);
+    let text = body;
+    for (let previous = ''; text !== previous;) { previous = text; text = text.replace(/<[^>]*>/g, ''); }
+    assert.ok(/\baria-label=/.test(attributes) || text.trim(), `${tag} is missing an accessible name`);
   }
   assert.match(index, /<summary aria-label="Interface language" data-i18n-aria-label="languageToggle">/);
   assert.match(index, /id="analysis-language"/);

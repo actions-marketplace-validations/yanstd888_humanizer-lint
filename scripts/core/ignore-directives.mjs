@@ -4,7 +4,7 @@ export function ambiguousTemplateSource(source, options) {
 
 export function applyIgnoreDirectives(input, options = {}, activeOutput = []) {
   const lines = String(input ?? '').split(/(?<=\n)/u);
-  const fileDirective = /^\s*<!--\s*humanizer-ignore-file\s*-->\s*$/u;
+  const fileDirective = /^\s*<!--\s*humanizer-ignore-file\s*--!?>\s*$/u;
   let fence = null;
   // ponytail: disable ambiguous template cases; a full language parser can narrow the exclusion.
   let blockComment = false;
@@ -42,13 +42,13 @@ export function applyIgnoreDirectives(input, options = {}, activeOutput = []) {
     if (closing > 0) contentStart = closing + 1;
   }
   if (lines.some((line, index) => index >= contentStart && index < 10 && active[index] && fileDirective.test(line))) return String(input ?? '').replace(/[^\r\n]/g, ' ');
-  const directive = /^(?:\s*<!--\s*humanizer-ignore\s*-->\s*|\s*\/\/\s*humanizer-ignore\s*|\s*\/\*\s*humanizer-ignore\s*\*\/\s*)$/u;
+  const directive = /^(?:\s*<!--\s*humanizer-ignore\s*--!?>\s*|\s*\/\/\s*humanizer-ignore\s*|\s*\/\*\s*humanizer-ignore\s*\*\/\s*)$/u;
   let ignoreNext = false;
   return lines.map((line, index) => {
     if (!active[index]) return line;
     if (ignoreNext && line.trim()) { ignoreNext = false; return line.replace(/[^\r\n]/g, ' '); }
     // Overlap between [^...]+? and \s* is polynomial backtracking; +? reaches the whitespace itself.
-    const inlineHtml = !/^\s*(?:[-+*]\s|\d+[.)]\s|>|\|)/u.test(line) && !/\|/u.test(line) && /^([^`"'<>\r\n]+?)<!--\s*humanizer-ignore\s*-->\s*$/u.exec(line);
+    const inlineHtml = !/^\s*(?:[-+*]\s|\d+[.)]\s|>|\|)/u.test(line) && !/\|/u.test(line) && /^([^`"'<>\r\n]+?)<!--\s*humanizer-ignore\s*--!?>\s*$/u.exec(line);
     const inlineCode = /^\s*\/\/[^\n]*?(?:\/\/\s*humanizer-ignore|\/\*\s*humanizer-ignore\s*\*\/)\s*$/u.test(line);
     if (inlineHtml || inlineCode) return line.replace(/[^\x0a\x0d]/g, ' ');
     if (!directive.test(line)) return line;
@@ -61,7 +61,7 @@ export function applyIgnoreDirectives(input, options = {}, activeOutput = []) {
 export function stripIgnoreMarkers(source, active) {
   return source.split(/(?<=\n)/u).map((line, index) => {
     if (!active[index]) return line;
-    const html = /<!--\s*humanizer-ignore(?:-file)?(?:\s+[A-Z0-9_,]+(?: +[A-Z0-9_,]+)*)?\s*-->/u;
+    const html = /<!--\s*humanizer-ignore(?:-file)?(?:\s+[A-Z0-9_,]+(?: +[A-Z0-9_,]+)*)?\s*--!?>/u;
     if (/^\s*(?:[-+*]\s|\d+[.)]\s|>|\|)/u.test(line) || /\|/u.test(line)) return line.replace(html, (match) => match.replace(/[^\r\n]/g, ' '));
     if (/^\s*<!--/u.test(line) || /^[^`"'<>\r\n]+<!--/u.test(line)) return line.replace(html, (match) => match.replace(/[^\r\n]/g, ' '));
     if (/^\s*\/\/\s*humanizer-ignore(?:\s+[A-Z0-9_,]+(?: +[A-Z0-9_,]+)*)?\s*$/u.test(line)) return line.replace(/[^\r\n]/g, ' ');
@@ -84,7 +84,7 @@ export function scopedIgnoreDirectives(source, masked, options, active) {
     else if (fence && marker && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2].trim()) fence = null;
     else if (!fence && active[index]) {
       // Rules captured as whitespace-separated tokens; no overlap between [\t ]+ and [A-Z0-9_,]+.
-      const match = /^(?:\s*<!--[\t ]*humanizer-ignore((?:[\t ]+[A-Z0-9_,]+)*)[\t ]*-->[\t ]*|\s*\/\/[\t ]*humanizer-ignore((?:[\t ]+[A-Z0-9_,]+)*)[\t ]*)\r?\n?$/u.exec(line);
+      const match = /^(?:\s*<!--[\t ]*humanizer-ignore((?:[\t ]+[A-Z0-9_,]+)*)[\t ]*--!?>[\t ]*|\s*\/\/[\t ]*humanizer-ignore((?:[\t ]+[A-Z0-9_,]+)*)[\t ]*)\r?\n?$/u.exec(line);
       if (match && maskedLines[index] === line) {
         const rules = (match[1] ?? match[2]).split(',').map((value) => value.trim()).filter(Boolean);
         if (rules.length && rules.every((value) => /^[A-Z][A-Z0-9_]*$/u.test(value))) {
