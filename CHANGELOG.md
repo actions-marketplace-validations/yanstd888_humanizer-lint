@@ -2,6 +2,12 @@
 
 The output schema is stable at `schemaVersion: 1`; new fields are additive and existing fields keep their meaning. Experimental behavior is not covered by this promise: rhythm statistics are skipped below eight sentences, and experimental rhythm diagnostics (uncalibrated thresholds) may change between releases.
 
+## [Unreleased]
+
+### Fixed
+
+- Make the composite action ignore repository configuration (`--no-config`) so a pull request cannot weaken its own lint gate with an allow-list config.
+
 ## [1.7.0] - 2026-12-19
 
 ### Added
