@@ -34,6 +34,7 @@ await import(projectModule('tests', 'compatibility-boundary-differential-test.mj
 await import(projectModule('tests', 'cli-directory-test.mjs'));
 await import(projectModule('tests', 'cli-format-test.mjs'));
 await import(projectModule('tests', 'cli-config-test.mjs'));
+await import(projectModule('tests', 'glob-dot-skip-test.mjs'));
 await import(projectModule('tests', 'preserve-check-test.mjs'));
 await import(projectModule('tests', 'deterministic-compression-test.mjs'));
 await import(projectModule('tests', 'determinism-test.mjs'));

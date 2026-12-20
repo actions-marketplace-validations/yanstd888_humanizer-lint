@@ -229,7 +229,7 @@ async function expandFilePattern(pattern) {
       await visit(dir, index + 1);
       let entries;
       try { entries = await fs.readdir(dir, { withFileTypes: true }); } catch (error) { if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return; throw error; }
-      for (const entry of entries) if (entry.isDirectory()) await visit(path.join(dir, entry.name), index);
+      for (const entry of entries) if (entry.isDirectory() && !entry.name.startsWith('.') && entry.name !== 'node_modules') await visit(path.join(dir, entry.name), index);
       return;
     }
     if (!/[*?]/u.test(part)) { await visit(path.join(dir, part), index + 1); return; }
@@ -237,7 +237,7 @@ async function expandFilePattern(pattern) {
     let entries;
     try { entries = await fs.readdir(dir, { withFileTypes: true }); } catch (error) { if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return; throw error; }
     for (const entry of entries) {
-      if (expression.test(entry.name) && (index === parts.length - 1 ? entry.isFile() : entry.isDirectory())) await visit(path.join(dir, entry.name), index + 1);
+      if (expression.test(entry.name) && (index === parts.length - 1 ? entry.isFile() : entry.isDirectory() && !entry.name.startsWith('.') && entry.name !== 'node_modules')) await visit(path.join(dir, entry.name), index + 1);
     }
   }
   await visit(root, 0);
