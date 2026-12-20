@@ -25,6 +25,13 @@ test('action.yml declares a composite action with the three inputs', async () =>
   assert.match(yml, /--min-score "\$LINT_MIN_SCORE"/u);
 });
 
+test('action run block ignores repository config and keeps the min-score conditional', async () => {
+  const yml = (await readFile(projectModule('action.yml'), 'utf8')).replace(/\r\n/gu, '\n');
+  const runBlock = yml.match(/run: \|\n([\s\S]*)$/u)?.[1] ?? '';
+  assert.match(runBlock, /args=\( .*--format github --no-config \)/u, 'the run block must pass --no-config after --format github');
+  assert.match(runBlock, /if \[ -n "\$LINT_MIN_SCORE" \]; then args\+=\( --min-score "\$LINT_MIN_SCORE" \); fi/u, 'min-score must stay conditional');
+});
+
 test('action maps analyzer exit codes to check results', () => {
   assert.equal(run(['--stdin', '--lang', 'en'], PASS_TEXT).status, 0, 'passing prose must not fail the check');
   assert.equal(run(['--stdin', '--lang', 'en'], FAIL_TEXT).status, 1, 'findings must fail the check');
