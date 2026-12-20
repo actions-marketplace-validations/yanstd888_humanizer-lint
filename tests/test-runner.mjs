@@ -140,6 +140,13 @@ test('sanitizer removes non-prose and preserves prose paragraphs', () => {
   assert.match(output, /This list item contains a complete sentence/);
 });
 
+test('sanitizer strips ordinary markdown links after the label bound', () => {
+  const output = sanitizeMarkdown('Read [the guide](https://contoh.id/panduan) before starting.');
+  assert.match(output, /the guide/);
+  assert.doesNotMatch(output, /contoh\.id|\[|\]\(/);
+  assert.match(output, /Read\s+the guide\s+before starting\./);
+});
+
 test('relative Markdown link destinations are not prose; link label offsets remain exact', () => {
   const source = '🙂 A [game changer](#three-or-more-hyphens) is here. Another game changer follows.';
   const output = sanitizeMarkdown(source);
