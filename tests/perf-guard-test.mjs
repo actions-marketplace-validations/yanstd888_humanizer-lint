@@ -22,3 +22,13 @@ test('analyzer stays inside the 12 KB and 1 MB time budgets', () => {
     console.log(`perf guard ${label}: ${elapsed.toFixed(1)} ms (budget ${budgetMs} ms)`);
   }
 });
+
+test('unpaired bracket input stays linear', () => {
+  const input = `${'['.repeat(100000)}${'a'.repeat(50000)}${']'.repeat(100000)}\n`;
+  const started = performance.now();
+  const report = analyzeText(input, { language: 'en' });
+  const elapsed = performance.now() - started;
+  assert.ok(report.schemaVersion >= 1 && typeof report.status === 'string' && Number.isFinite(report.score) && Array.isArray(report.violations), 'analysis must produce a valid report');
+  assert.ok(elapsed < 10000, `${elapsed.toFixed(1)} ms exceeds the 10000 ms budget for 100k unpaired brackets`);
+  console.log(`perf guard unpaired brackets: ${elapsed.toFixed(1)} ms (budget 10000 ms)`);
+});

@@ -7,6 +7,7 @@ The output schema is stable at `schemaVersion: 1`; new fields are additive and e
 ### Fixed
 
 - Make the composite action ignore repository configuration (`--no-config`) so a pull request cannot weaken its own lint gate with an allow-list config.
+- Bound the Markdown-link label regex to 300 characters, closing the quadratic slowdown on unpaired brackets (1 MB: 35.9 s to 0.7 s). Trade-off: a link whose label is longer than 300 characters is no longer stripped, so its label is analyzed as prose.
 
 ## [1.7.0] - 2026-12-19
 
