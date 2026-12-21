@@ -138,6 +138,7 @@ await Promise.all([
   copy('demo/public/robots.txt', 'robots.txt'),
   copy('demo/public/sitemap.xml', 'sitemap.xml'),
   copy('demo/public/llms.txt', 'llms.txt'),
+  copy('demo/public/3f40c1a134215659e59164c46befe7ff.txt', '3f40c1a134215659e59164c46befe7ff.txt'),
   copy('scripts/core', 'scripts/core'),
   copy('scripts/utils/sanitizer.mjs', 'scripts/utils/sanitizer.mjs'),
   copy('scripts/utils/sanitizer-mapped.mjs', 'scripts/utils/sanitizer-mapped.mjs'),
