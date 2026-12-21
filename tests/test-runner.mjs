@@ -34,6 +34,7 @@ await import(projectModule('tests', 'compatibility-boundary-differential-test.mj
 await import(projectModule('tests', 'cli-directory-test.mjs'));
 await import(projectModule('tests', 'cli-format-test.mjs'));
 await import(projectModule('tests', 'cli-config-test.mjs'));
+await import(projectModule('tests', 'glob-dot-skip-test.mjs'));
 await import(projectModule('tests', 'preserve-check-test.mjs'));
 await import(projectModule('tests', 'deterministic-compression-test.mjs'));
 await import(projectModule('tests', 'determinism-test.mjs'));
@@ -138,6 +139,13 @@ test('sanitizer removes non-prose and preserves prose paragraphs', () => {
   assert.match(output, /TOKEN_ENTITY and TOKEN_ENTITY remain entities/);
   assert.doesNotMatch(output, /fragment only/);
   assert.match(output, /This list item contains a complete sentence/);
+});
+
+test('sanitizer strips ordinary markdown links after the label bound', () => {
+  const output = sanitizeMarkdown('Read [the guide](https://contoh.id/panduan) before starting.');
+  assert.match(output, /the guide/);
+  assert.doesNotMatch(output, /contoh\.id|\[|\]\(/);
+  assert.match(output, /Read\s+the guide\s+before starting\./);
 });
 
 test('relative Markdown link destinations are not prose; link label offsets remain exact', () => {

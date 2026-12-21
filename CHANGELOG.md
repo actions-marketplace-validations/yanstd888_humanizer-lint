@@ -2,6 +2,14 @@
 
 The output schema is stable at `schemaVersion: 1`; new fields are additive and existing fields keep their meaning. Experimental behavior is not covered by this promise: rhythm statistics are skipped below eight sentences, and experimental rhythm diagnostics (uncalibrated thresholds) may change between releases.
 
+## [Unreleased]
+
+### Fixed
+
+- Make the composite action ignore repository configuration (`--no-config`) so a pull request cannot weaken its own lint gate with an allow-list config.
+- Bound the Markdown-link label regex to 300 characters, closing the quadratic slowdown on unpaired brackets (1 MB: 35.9 s to 0.7 s). Trade-off: a link whose label is longer than 300 characters is no longer stripped, so its label is analyzed as prose.
+- Skip dot-directories and `node_modules` when a glob or `**` expands directories, matching directory mode; explicitly named paths such as `.hidden/secret.md` still run.
+
 ## [1.7.0] - 2026-12-19
 
 ### Added

@@ -496,7 +496,7 @@ The repository ships an official composite action ([action.yml](action.yml)) tha
     path: .
 ```
 
-Optional inputs: `lang` (default `auto`) and `min-score` (0-100; empty keeps the default `FAIL` gate). For a manual workflow that also exports SARIF, see [CLI reference: GitHub Actions](references/cli.md#github-actions).
+Optional inputs: `lang` (default `auto`) and `min-score` (0-100; empty keeps the default `FAIL` gate). The composite action always runs with `--no-config`, so a repository's `.humanizerrc.json` cannot weaken the CI gate; use `--profile` from a manual workflow when a profile is needed. For a manual workflow that also exports SARIF, see [CLI reference: GitHub Actions](references/cli.md#github-actions).
 
 To lint prose before it is committed, opt in to the bundled pre-commit hook once per clone:
 
