@@ -40,6 +40,10 @@ A local, zero-dependency prose linter that flags stiff, AI-sounding writing (sto
 - Supports local author voice profiling via `node <skill_dir>/scripts/fingerprint.mjs`. Analysis runs locally with zero network requests and no text uploads; see [Security properties](#security-properties) for the dated skills.sh audit status.
 
 ```sh
+npx humanizer-lint --file draft.md --lang en
+```
+
+```sh
 npx skills add yanstd888/humanizer-lint
 ```
 
