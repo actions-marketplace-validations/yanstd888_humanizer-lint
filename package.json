@@ -39,24 +39,23 @@
     "url": "git+https://github.com/yanstd888/humanizer-lint.git"
   },
   "keywords": [
-    "skills-sh",
-    "agent-skill",
-    "ai-humanizer",
-    "humanizer",
-    "anti-slop",
     "prose-linter",
-    "stylometry",
-    "burstiness",
-    "mattr",
-    "multilingual-nlp",
-    "indonesian-nlp",
+    "writing",
+    "style-checker",
+    "ai-writing",
+    "humanize",
     "copywriting",
-    "markdown-linter",
+    "ux-writing",
+    "code-comments",
+    "markdown",
+    "multilingual",
+    "cli",
+    "zero-dependency",
+    "agent-skill",
     "claude-code",
-    "cursor-skill",
-    "windsurf",
     "codex",
-    "gemini-cli"
+    "cursor",
+    "skills-sh"
   ],
   "license": "MIT",
   "main": "./index.mjs",
@@ -68,7 +67,7 @@
       "default": "./index.mjs"
     }
   },
-  "author": "Muhammad Dian (yanstd888)",
+  "author": "YANSTD (https://yanstd.dev)",
   "bugs": {
     "url": "https://github.com/yanstd888/humanizer-lint/issues"
   }
