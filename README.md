@@ -14,6 +14,8 @@
 
 A local, zero-dependency prose linter that flags stiff, AI-sounding writing (stock phrases, flat sentence rhythm, repeated wording) and tells you what to revise. A style checker, not an AI detector.
 
+<img src="docs/demo/humanizer-lint.gif" alt="Terminal and browser demo: humanizer-lint flags stock phrases in a draft, then the revised version passes the check." width="600">
+
 [![skills.sh](https://skills.sh/b/yanstd888/humanizer-lint)](https://www.skills.sh/yanstd888/humanizer-lint/humanizer-lint)
 [![GitHub Release](https://img.shields.io/github/v/release/yanstd888/humanizer-lint?style=flat-square&logo=github)](https://github.com/yanstd888/humanizer-lint/releases)
 [![npm](https://img.shields.io/npm/v/humanizer-lint)](https://www.npmjs.com/package/humanizer-lint)
@@ -38,6 +40,10 @@ A local, zero-dependency prose linter that flags stiff, AI-sounding writing (sto
 - Reports diagnostic CV, paragraph CV, adjacent rhythm delta, MATTR, n-gram repetition, and one-pass fix hints; these values are indicators, not mechanical style targets.
 - Ships **8 language-specific lexical packs** (`en`, `id`, `es`, `ms`, `fr`, `de`, `pt`, `zh`) and Indonesian morphology checks. Experimental rhythm diagnostics (uncalibrated thresholds) use `Intl.Segmenter` for other languages.
 - Supports local author voice profiling via `node <skill_dir>/scripts/fingerprint.mjs`. Analysis runs locally with zero network requests and no text uploads; see [Security properties](#security-properties) for the dated skills.sh audit status.
+
+```sh
+npx humanizer-lint --file draft.md --lang en
+```
 
 ```sh
 npx skills add yanstd888/humanizer-lint
